@@ -1,0 +1,419 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log Spiral · Student Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6ee;color:#113c32;font:17px/1.45 "Avenir Next",Inter,Arial,sans-serif;--deep:#063e31;--lime:#d2f581;--edge:#d6e0d6;--green:#057458;--gold:#ffd67b}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-1.4px}h2{font-size:23px;letter-spacing:-.55px}button,select,input,textarea{font:inherit;color:inherit}button,select{border:1px solid var(--edge);background:white;cursor:pointer;border-radius:11px;min-height:44px;font-size:16px;font-weight:650;padding:9px 16px;display:inline-flex;gap:9px;align-items:center;justify-content:center;transition:.16s}select{padding-right:30px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23113c32' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+button:hover{filter:brightness(.95);box-shadow:0 2px 6px #062d2515}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #eb9828;outline-offset:2px}svg{display:block;max-width:100%}.icon{width:21px;height:21px;flex-shrink:0}.row,.spread,nav,header,.tools,.brand,.actions,.tabs,.opts{display:flex;align-items:center;gap:10px}.spread,nav{justify-content:space-between}.row,.actions,.opts{flex-wrap:wrap}.wrap{width:min(94%,1380px);margin:auto}
+header{background:#073e32;color:white}nav{min-height:78px}.brand{font-weight:750;font-size:25px;letter-spacing:-1px;white-space:nowrap;gap:12px}.brand svg{width:40px;color:var(--lime)}header button{background:none;color:#e4f1ea;border-color:transparent}.tools button{border-color:#ffffff40}.tools button:last-child,.square{padding:10px}.modes{display:flex;gap:4px}.modes .on{background:#ffffff1e;color:var(--lime)}.tabs{margin-top:24px;gap:6px;background:white;padding:6px;border:1px solid var(--edge);border-radius:16px}.tabs button{flex:1;padding:10px 4px;white-space:nowrap;text-align:left;border:none;background:transparent;color:#466358}.tabs button b,.num{font-size:14px;width:27px;height:27px;display:inline-grid;place-content:center;background:#eaf1ea;border-radius:50%;font-family:Arial,sans-serif;flex-shrink:0}.tabs .on,.solid,button.chosen{background:#086849;color:white;border-color:#086849}.tabs .on b{color:var(--deep);background:var(--lime)}.heading{margin:26px 0 22px}.tag{font-weight:750;font-size:13px;letter-spacing:1.7px;text-transform:uppercase;display:flex;gap:8px;align-items:center;color:#487164}.heading .tag{margin-bottom:7px}.muted,small{color:#547167;font-size:15px}.pager{font-size:16px;font-weight:600}.pager span{margin-right:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{padding:24px 26px;background:white;border:1px solid var(--edge);border-radius:22px;box-shadow:0 5px 12px #163f2905;min-width:0;display:flex;flex-direction:column;gap:18px}.chalk{position:relative;background:radial-gradient(circle at 87% 0%,#0b6349,transparent 60%),#073f33;color:white;overflow:hidden;border:none;padding:28px 32px;min-height:470px;isolation:isolate}.chalk:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#a1ebba23 1px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(140deg,black,transparent 66%)}.chalk .tag,.chalk em{color:var(--lime)}.chalk button{color:white;background:#ffffff09;border-color:#ffffff47}.chalk button.lime,.lime{background:var(--lime);color:#103e2a;border:0}.chalk .answer{color:var(--gold);border-color:#fbd77c80}.math,.formula,.step strong,.summary{font:normal 1.38em/1.38 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:0}.math sub,.formula sub,sub{font-size:.65em;vertical-align:-.3em}sup{font-size:.66em;vertical-align:.6em}em{font-style:normal;color:#057458}.center{text-align:center;margin:auto 0;display:grid;gap:18px;padding:16px 0}.formula{font-size:clamp(34px,4.4vw,69px);line-height:1.3}.formula.long{font-size:clamp(28px,3vw,48px)}.formula.compact{font-size:clamp(24px,2.1vw,36px)}.ask{font-size:clamp(21px,1.8vw,28px);line-height:1.32;font-weight:550;max-width:510px;margin:auto;text-wrap:balance}.actions{border-top:1px solid #ffffff36;padding-top:21px;margin-top:auto}.actions button{min-height:52px;font-size:17px;flex:1}.actions .square{flex:0 0 52px}.step{display:flex;gap:13px;align-items:baseline;padding:12px 0;animation:appear .25s ease-out}.chalk .step+.step{border-top:1px solid #ffffff21}.step strong{display:block;font-size:1.4em}.step .num{background:#ffffff20;color:var(--lime)}.step p{color:#d6e8df}.summary{background:#fff2c4;color:#16382d;padding:13px 15px;border-radius:11px;text-align:center}.worked .center{padding:0;gap:5px}.worked .ask{font-size:18px}.worked .formula{font-size:32px}.worked .formula.compact{font-size:25px}.plot{width:100%;margin:auto;max-height:49vh;min-height:260px;overflow:visible}.plot text{font-family:Arial,sans-serif}.graph{padding:21px 23px 19px;gap:12px}.graph h2,.panel h2{display:flex;align-items:center;gap:10px}.opts{gap:8px;justify-content:center}.opts button{font-size:15px;min-height:40px;padding:9px 12px;border-radius:10px}.opts .active{background:#edf7ec;border-color:#c6e0cf}.opts button:not(.active){color:#637369;text-decoration:line-through}.sw{height:4px;border-radius:2px;width:20px;background:#01845e}.sw.dash{border-top:3px dashed #dc7533;background:none}.sw.dot{border:2px solid #805618;background:#ffca57;height:12px;width:12px;border-radius:50%}.below{margin:19px auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.plain{background:none;border-color:transparent;color:#356457}.qa{margin:auto 0;display:grid;gap:20px;text-align:center}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices button{padding:14px 10px;min-height:68px;justify-content:start;text-align:left;line-height:1.3}.choices .right,.good{background:#e4f7dd;border-color:#50a16c;color:#175532}.choices .wrong,.bad{background:#fff0df;border-color:#d7843b;color:#864112}.feedback{border-radius:10px;padding:12px 15px;font-weight:550}.wide{width:100%}.stack{display:grid;gap:14px}.small{font-size:14px}.panel .divider{height:1px;background:var(--edge)}.note{border-left:3px solid #56a884;padding:8px 12px;background:#f0f7ee}.bar{height:7px;border-radius:6px;background:#d7e7d8;overflow:hidden}.bar div{height:100%;background:#168460}.test{max-width:980px;margin:0 auto}.test .formula{color:var(--deep);font-size:clamp(28px,3vw,46px)}.test .step .num{background:#dff1e2;color:#19583c}.test .step p{color:#426458}.test .center{padding:0}.test .choices button{font-size:18px}.test .summary{font-size:24px}footer{text-align:center;font-size:14px;color:#678176;padding:14px 0 24px}.shade{position:fixed;z-index:12;inset:0;background:#05271f77;display:grid;place-items:center;padding:18px}.modal{width:min(760px,100%);max-height:92dvh;overflow:auto;box-shadow:0 24px 60px #00140b45}.modal .spread:first-child{position:sticky;top:-24px;background:white;z-index:3;padding:10px 0}.idx{padding:10px 14px;text-align:left;justify-content:start}.idx span:last-child{margin-left:auto}details{padding:12px 0;border-bottom:1px solid var(--edge)}summary{cursor:pointer;font-weight:650}.stack input,textarea{border:1px solid var(--edge);border-radius:8px;padding:10px;max-width:100%}input[type=range]{accent-color:#087858;width:100%}.control label{font-weight:650}.control output{background:#e5f1e3;border-radius:6px;min-width:44px;text-align:center}.control{display:grid;grid-template-columns:150px 1fr 46px;gap:12px;align-items:center}.lab .math{font-size:clamp(25px,2.5vw,40px)}.lab .plot{max-height:56vh}.color2{color:#8353ba}.keyline{background:#eef6ed;padding:14px;border-radius:10px}.keyline p{margin-top:6px}@keyframes appear{from{opacity:.2;transform:translateY(6px)}}@media(max-width:1100px){.wrap{width:96%}.tools button,.modes button{padding:9px}.tools,.modes{gap:4px}.tabs button{font-size:14px;gap:5px}.panel{padding:18px}.grid{gap:14px}.chalk{min-height:415px}.actions button,.opts button{padding:8px;font-size:15px}.brand{font-size:21px}.brand svg{width:31px}.actions{gap:7px}.opts{gap:5px}.heading{margin:20px auto}.tabs{margin-top:16px}.tools .icon,.modes .icon{width:18px}}@media(max-width:900px){.tools .txt,.modes .icon{display:none}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.panel{padding:15px}.choices{grid-template-columns:1fr}.test .choices{grid-template-columns:1fr 1fr}.opts button{font-size:13px}.actions button{font-size:14px}.chalk .actions .icon{display:none}.chalk .actions .square .icon{display:block}.control{grid-template-columns:110px 1fr 38px}}@media(max-width:730px){.grid{grid-template-columns:1fr}.wrap{width:94%}nav{flex-wrap:wrap;padding:10px 0}.modes{order:3;width:100%}.modes button{flex:1;padding:5px;font-size:15px;min-height:38px}.tabs button{font-size:13px;white-space:normal;padding:3px}.tabs .num,.tabs button b{width:20px;height:20px;font-size:12px}.heading,.below{flex-wrap:wrap;gap:14px}.heading{margin:18px auto}.chalk{min-height:340px}.formula{font-size:40px}.plot{min-height:0}.test .choices{grid-template-columns:1fr}.opts{gap:4px}.opts button{padding:7px}.brand{font-size:21px}.pager button{min-height:40px}.heading .tag{font-size:12px}.shade{padding:5px}.wide select{max-width:100%}.actions button{padding:7px}.modal .spread:first-child{top:-15px}.below .muted{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:950px) and (max-height:840px){nav{min-height:62px}.heading{margin:16px auto}.tabs{margin-top:14px}.tabs button{padding:7px 4px}.chalk{min-height:390px;padding:20px 25px}.graph{padding:16px 18px}.graph .plot{max-height:42vh}.below{margin:12px auto}h1{font-size:34px}.worked .step{padding:7px 0}.worked .step p{font-size:16px}.worked .formula{font-size:28px}.worked{gap:10px}.summary{font-size:21px}.actions{padding-top:12px}}.curvePath{animation:appear .25s ease-out}.chalk .summary{font-size:clamp(19px,1.6vw,24px)}
+.device{margin-top:8px;background:linear-gradient(105deg,#343e49,#20242d 80%);padding:10px 15px 16px;border-radius:20px 20px 36px 36px;box-shadow:inset 0 -4px 0 #101923, inset 2px 3px 3px #697480;color:#fff}.lcd{background:#e4eddb;border:6px solid #111a21;border-radius:8px;height:clamp(120px,21dvh,185px);color:#16281b;overflow:auto;font:bold 17px/1.28 monospace;word-break:break-all;padding:5px;margin:6px 2px}.lcd input{background:transparent;border:0;font:inherit;width:100%;border-bottom:1px dotted #8b9b8a;padding:1px}.lcd input:focus{outline:1px solid #4c765d}.lcd .plot{min-height:0;height:calc(100% - 24px);background:white}.lcd label{display:flex;align-items:center;white-space:nowrap;gap:5px}.lcd .out{text-align:right}.device .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(3px,.8dvh,9px) 9px;align-items:end}#calc .keys button{border:0;border-radius:6px 6px 10px 10px;color:#fff;background:#454f5d;min-height:clamp(26px,4.1dvh,40px);font-size:13px;padding:3px 0;box-shadow:0 3px 1px #111922,inset 0 1px #ffffff30;position:relative;margin-top:6px}#calc .keys button.numkey{background:#f0f0eb;color:#101823;font-size:18px}#calc .keys button.op{background:#758396;font-size:17px}#calc .keys button.second{background:#70c4e9;color:#10243b}#calc .keys button.alpha{background:#77bd8e;color:#062416}#calc .keys small{position:absolute;top:-13px;font-size:10px;color:#94d3fc;white-space:nowrap}#calc .keys button.hit{outline:3px solid #ffce60;color:#202309;background:#ffdc7a}.guide{padding:6px 3px}.guide b{color:#0b553e}.guide p{font-size:14px}.guide .row{margin-top:6px}.guide kbd{background:#ffdc7a;color:#162f27;padding:2px 6px;border-radius:4px;font-weight:bold}.lcd .tiny{font-size:13px}.lcd mark{background:#b1d594}.handle{cursor:move;touch-action:none;padding:2px 5px 7px}.handle b{font-size:16px}.device .spread{padding:0 6px}.device .spread span{font-size:12px;color:#b6cfdd}.lcd .focus{background:#cddfc8}
+#calc .keys{row-gap:clamp(3px,.7dvh,8px)}#calc .keys button{min-height:clamp(25px,3.6dvh,39px)}.lcd{height:clamp(108px,17dvh,165px)}#calc .keys button.numkey{font-size:16px}
+@media(max-height:830px){#calc .keys button{min-height:clamp(23px,3.4dvh,28px);font-size:12px;margin-top:7px}#calc .keys button.numkey{font-size:15px}#calc .keys button.op{font-size:14px}.device{padding:7px 14px 12px}.lcd{height:clamp(104px,15dvh,128px)}#calc .keys small{font-size:9px;top:-11px}.guide p{font-size:13px}.guide{padding:4px 0}.guide .row{margin-top:3px}}
+[hidden]{display:none!important}
+body{background:#f5f7f2;font-family:"Avenir Next", "Segoe UI",Arial,sans-serif;--ink:#113c32;--edge:#d8e2db}
+header{background:#073d32}.wrap{width:min(93%,1300px)}nav{min-height:74px}.brand{letter-spacing:-1px;font-size:25px;gap:10px}.brand svg{width:39px}.modes{gap:5px}.modes button{font-size:16px;padding:9px 19px;color:#e6f1ec;font-weight:600}.modes .on{color:#e2ffab;background:#ffffff19}.reportBtn{background:#d7f58e;color:#143e30}.reportBtn.here{background:white}
+#trail{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #ccd9d1;gap:6px;padding-top:9px}
+#trail button{padding:14px 4px 17px;border:0;border-radius:0;background:transparent;font-size:16px;color:#556e63;gap:9px;position:relative}
+#trail .current{color:#006646}#trail .current:after{content:'';position:absolute;bottom:-1px;height:3px;width:100%;background:#007955;border-radius:4px 4px 0 0}#trail button:hover{background:#eaf1e8;box-shadow:none}
+#trail b,.answers b,.numbers button{border-radius:50%;width:28px;height:28px;display:grid;place-items:center;background:#e5ece4;flex:none;font-size:14px;color:#486457}#trail .current b,.numbers .selected,.answers .selected b,.answers .right b{background:#087355;color:white}
+.headline{margin:28px 0 23px}.headline .tag{color:#507669;font-size:12px;letter-spacing:1.6px;margin-bottom:6px}h1{font-size:clamp(32px,3.2vw,44px)}#progress{width:min(240px,25%);font-size:14px;color:#506e60}#progress b{font-size:16px;color:#113d31}#progress .bar{margin-top:9px}.bar{background:#dfe8de;height:8px}
+.workspace{display:grid;grid-template-columns: .96fr 1.04fr;gap:22px;align-items:stretch}.task,.notebook{min-height:clamp(465px,59vh,650px);border-radius:21px;box-shadow:0 4px 12px #163f2906}
+.task{padding:clamp(20px,2.2vw,33px);gap:18px}.counter>b{font-size:15px;color:#306553}.numbers{display:flex;gap:6px}.numbers button{min-height:0;border:1px solid #dbe6de;width:30px;height:30px;background:#fff;padding:0;font-size:14px}.numbers .finished{background:#dbf3dd;border-color:#b0dcbc}.numbers .miss{background:#ffedcf}
+.task h2{font-size:clamp(21px,1.7vw,26px);line-height:1.29;display:block;letter-spacing:-.55px;margin-top:6px;text-wrap:pretty}
+.problem{text-align:center;display:grid;justify-items:center;align-content:center;gap:8px;padding:11px 0;flex:1}
+.problem .formula{font-size:clamp(44px,4.5vw,68px);letter-spacing:-1.1px;color:#0b362e;line-height:1.2}.formula sub{color:#00845a}.problem .long{font-size:clamp(29px,3.1vw,46px)}.problem .compact{font-size:clamp(25px,2.2vw,36px)}
+.toboard{color:#246852;font-size:14px;min-height:33px;padding:5px 12px;background:#f1f7f1;gap:6px;border:1px solid #e4ece4;border-radius:9px}.toboard .icon{width:17px;height:17px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answers button{padding:12px 15px;min-height:66px;font:500 clamp(19px,1.75vw,26px)/1.25 Georgia,serif;text-align:left;justify-content:flex-start;gap:13px;overflow-wrap:anywhere;border:1.5px solid #d7e2db;border-radius:13px}
+.answers b{font:bold 14px Arial;background:#f0f4f0}.answers button:hover:enabled,.answers button.selected,.answers button.right{border-color:#08805f;box-shadow:inset 0 0 0 1px #08805f;background:#effaf1}.answers button.wrong{background:#fff1df;border-color:#e5ac65}.answers button:disabled{opacity:1;filter:none}.answers .icon{margin-left:auto}
+#response:empty{display:none}.feedback{font-weight:400;font-size:16px}.feedback .plain{padding:5px;min-height:32px}
+.taskbar{padding-top:19px;border-top:1px solid #e5ebe5;gap:4px;margin-top:4px}.taskbar .row{gap:5px}.taskbar button{border-radius:10px}.taskbar .plain{padding:8px 10px;font-size:15px}.solid{background:#086849;border-color:#086849;color:white}.solid:disabled{opacity:1;background:#dfe9e2;border-color:#dfe9e2;color:#506c5f}.taskbar .solid{padding:10px 21px}.taskbar .square{min-height:42px;padding:7px}
+.notebook{display:flex;flex-direction:column;background:#0a4237;color:white;overflow:hidden;min-width:0}
+.notebookhead{padding:14px 20px 14px 24px;border-bottom:1px solid #ffffff21}
+.notebook h2{font-size:19px;letter-spacing:-.35px;display:flex;align-items:center;gap:10px}.notebook h2 .icon{color:#d7f58e}.notebook .row{gap:4px}.notebook button{background:none;padding:6px;color:#e6f2ec;border:1px solid transparent;min-height:36px;width:36px;border-radius:9px}.notebook button:hover{background:#ffffff18}.notebookhead .icon{width:20px;height:20px}
+.surface{position:relative;flex:1;min-height:290px;background:#0e4d40}.surface.dotted{background:radial-gradient(circle,#ceefde32 1.1px,transparent 1.3px) center top/24px 24px,#0e4d40}
+#paper{position:absolute;inset:0;height:100%;width:100%;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}#pin{position:absolute;inset:15px 20px auto;font-size:clamp(17px,1.6vw,23px);pointer-events:none}#pin sub{color:#d7f58e}
+#pens{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,22px);padding:16px 6px;border-top:1px solid #ffffff21}#pens i{height:25px;background:#ffffff33;width:1px}#pens button.active:not(.color){background:#ffffff22;color:#dbf4ae}
+#pens .color{width:32px;min-height:32px;height:32px;border-radius:50%;padding:4px;border:2px solid transparent}#pens .color:after{content:'';width:21px;height:21px;flex:none;border-radius:100%;background:var(--ink)}#pens .color.active{border-color:#fff}.toolsRight span{width:20px;background:currentColor;border-radius:8px}
+.below{margin-top:12px}.below .plain{padding:6px;font-size:14px}.below p{display:flex;gap:7px;align-items:center;font-size:14px}.below .icon{width:17px;height:17px}.below .row{gap:16px}footer{color:#627a6f;font-size:13px;padding-top:12px}
+.calcGrid{margin:auto;max-width:1040px;display:grid;grid-template-columns:minmax(355px,425px) 1fr;gap:30px;align-items:start}.device{margin:0}#calc .keys button.hit{background:#ffdc7a;color:#1b221d;outline:3px solid #ffcd55;box-shadow:0 0 0 5px #ffdd6f49}#calc .keys button{min-width:0}.guidepanel select{width:100%;white-space:nowrap;text-overflow:ellipsis}.guidepanel .target{padding:16px;border-radius:12px;background:#ecf5ef;text-align:center;font:24px/1.35 Georgia;overflow-wrap:anywhere}
+.direction{display:grid;gap:8px}.direction kbd{background:#ffdf82;padding:5px 12px;border-radius:8px;font-size:21px}.direction h2{min-height:43px}.lcd input:disabled{color:#0f2d20;opacity:1;-webkit-text-fill-color:#0f2d20}#mistake{color:#9a430d}
+.reportgrid{display:grid;grid-template-columns:1.5fr 1fr;align-items:start;gap:20px}.share{position:sticky;top:15px;gap:13px}.share input{padding:12px;border:1px solid #bdcec3;border-radius:10px;width:100%}.share ol{margin:0;padding-left:23px}.share li{margin:6px 0}#status{font-weight:650;color:#09643b}#status:empty{display:none}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metrics b{font-size:28px;color:#066448;display:block}.metrics small{display:block}.topicRow{display:grid;gap:10px;border-top:1px solid var(--edge);padding-top:15px;font-size:16px}.topicRow span{color:#507064;font-size:14px}.topicRow button{min-height:36px;padding:6px 12px;font-size:14px}.topicRow .row{gap:6px}
+@media(max-height:820px) and (min-width:731px){nav{min-height:62px}#trail{padding-top:2px}#trail button{padding-block:12px}.headline{margin:17px 0}.headline h1{font-size:35px}.task,.notebook{min-height:450px}.task{padding:22px 25px;gap:14px}.problem{padding:3px 0}.answers button{min-height:55px}.taskbar{padding-top:15px}.notebookhead,#pens{padding-block:12px}.below{margin:7px auto}footer{padding-top:2px}}
+@media(max-width:1050px){.wrap{width:96%}.workspace{gap:14px}.modes button{padding:9px 11px}#trail button{font-size:14px;gap:5px}.numbers{gap:4px}.numbers button{width:26px;height:26px}.task{padding:18px}.answers button{padding:9px;gap:8px}.taskbar .row{gap:0}.taskbar .solid{padding:10px 12px;font-size:15px}.taskbar .plain{padding:5px 8px}#pens{gap:7px}.notebook .row{gap:1px}.calcGrid{gap:14px}.share{position:static}}
+@media(max-width:900px){.reportgrid{grid-template-columns:1fr}.share{grid-row:1}.modes .icon{display:none}.brand{font-size:21px}.brand svg{width:31px}#progress{width:210px}.notebookhead{padding:12px 10px 12px 14px}.notebook h2{font-size:17px}.notebook button{width:33px}.workspace{grid-template-columns:1fr 1fr;gap:10px}#pens .color{width:26px;height:26px;min-height:26px}#pens .color:after{width:17px;height:17px}#pens{gap:4px}.task{padding:15px;gap:16px}.answers{gap:8px}.answers button{font-size:18px}.answers b{width:22px;height:22px}.counter>b{font-size:14px}.numbers button{width:24px;height:24px}.below{flex-wrap:wrap}.taskbar .plain{padding:4px}.calcGrid{grid-template-columns:340px 1fr}#calc .keys button{font-size:12px}.device .keys{column-gap:6px}.device{padding-left:10px;padding-right:10px}}
+@media(max-width:730px){.wrap{width:94%}#trail{grid-template-columns:repeat(3,1fr);gap:1px}#trail button{padding:6px 1px;min-height:35px;font-size:13px}#trail b{width:20px;height:20px;font-size:12px}.modes button{padding:5px}.reportBtn{font-size:14px;min-height:36px;padding:6px 12px}.headline{margin:18px auto}.headline .tag{font-size:10px;letter-spacing:.8px}#progress{width:135px;font-size:12px}#progress b{font-size:13px}.headline h1{font-size:26px}.headline .tag{margin-bottom:4px}.headline button{font-size:14px;padding:8px}.workspace,.calcGrid{grid-template-columns:minmax(0,1fr)}.task{min-height:400px}.notebook{min-height:430px}.task h2{font-size:21px}.problem{padding:6px 0}.taskbar{padding-top:12px}.answers button{min-height:55px}.below{justify-content:center}.below p{font-size:13px}.calcGrid{display:flex;flex-direction:column;align-items:center}.guidepanel{order:-1;gap:10px;width:100%}.guidepanel .target{font-size:18px;padding:7px}#calc{width:min(100%,420px)}#calc .keys button{min-height:32px}#calc .lcd{height:135px}.guidepanel p{font-size:15px}.metrics{font-size:14px}.metrics b{font-size:21px}.metrics small{font-size:12px}.reportgrid>.stack{min-width:0}.topicRow button{padding:6px 9px}.modal{max-width:96vw}.toolsRight button:first-child{display:none}.below .row{order:2}.headline{gap:6px;flex-wrap:wrap}}
+@media(max-width:375px){.numbers{gap:2px}.numbers button{width:21px;height:21px;font-size:12px}.taskbar .solid{padding:10px 8px}.taskbar .plain{font-size:14px}#trail button{gap:3px}.task{padding:13px}.notebookhead h2{font-size:16px}.topicRow .row{gap:3px}.device .keys{column-gap:3px}}
+
+</style><body><header><nav class="wrap" id="top"></nav></header><main id="main" class="wrap"></main><footer>Algebra II &nbsp; · &nbsp; Unit 5 &nbsp; · &nbsp; Instructional design by Hilary Homaii</footer><div id="overlay"></div><script>
+const $=id=>document.getElementById(id),paths={
+pen:'M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z',
+board:'M3 18V4h18v14zM8 21h8M12 18v3M6 14l4-5 3 3 4-5',
+calc:'M5 2h14v20H5zM8 5h8v4H8zM9 12h.2M12 12h.2M15 12h.2M9 15h.2M12 15h.2M15 15h.2M9 18h.2M12 18h.2M15 18h.2',
+full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',graph:'M3 3v18h18M7 17Q9 7 21 5',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',eye:'M2 12Q12 -3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',x:'M6 6l12 12M6 18L18 6',bulb:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',play:'M7 4v16l12-8z',clock:'M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14'};
+function ic(k){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function btn(label,fn,cls='',icon='',title=''){return `<button class="${cls}" onclick="${fn}" ${title?'title="'+title+'" aria-label="'+title+'"':''}>${icon?ic(icon):''}${label}</button>`}
+const B=(i,fn,t)=>btn('',fn,'square',i,t),fmt=(v,n=3)=>Number.isFinite(v)?String(+v.toFixed(n)).replace('-','−'):'undefined',lg=b=>b==Math.E?'ln':b==10?'log':'log<sub>'+baseName(b)+'</sub>',baseName=b=>b==Math.E?'e':b==.5?'½':b,math=s=>'<span class="math">'+s+'</span>',plain=s=>s.replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<br>/g,'   ').replace(/<[^>]*>/g,'');
+const brand=`<div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M39 27C35 44 6 45 4 23S33 -3 38 15 19 41 12 27 25 6 30 18 16 30 21 20"/></svg> Log Spiral</div>`;
+function pop(title,html){$('overlay').innerHTML='<div class="shade" onclick="if(event.target===this)closePop()"><section role="dialog" aria-modal="true" class="panel modal"><div class="spread"><h2>'+title+'</h2>'+B('x','closePop()','Close')+'</div>'+html+'</section></div>'}
+function closePop(){$('overlay').innerHTML=''}
+function steps(q,num,show){return (num?'<div>'+q.steps.slice(0,num).map(([a,b],i)=>'<div class="step"><b class="num">'+(i+1)+'</b><div><strong>'+a+'</strong><p>'+b+'</p></div></div>').join('')+'</div>':'')+(show?'<div class="summary">'+q.ans+'</div>':'')}
+let mode=0,vis=[true,true,true],base=2,question;
+const pg=(b=base,h=0,k=0,a=1,c=1)=>({b,h,k,a,c}),sign=n=>n?' '+(n>0?'+':'−')+' '+Math.abs(n):'',coef=n=>n==1?'':n==-1?'−':fmt(n);
+function arg(g){return coef(g.c)+'x'+sign(-g.c*g.h)}
+function equation(g){return 'y = '+coef(g.a)+(g.b==Math.E?'ln':g.b==10?'log':'log<sub><em>'+baseName(g.b)+'</em></sub>')+'('+arg(g)+')'+sign(g.k)}
+function points(g){return [[g.h+1/g.c,g.k],[g.h+g.b/g.c,g.k+g.a]]}
+function pt(p){return '('+p.map(x=>fmt(x,2)).join(', ')+')'}
+function domain(g){return 'x '+(g.c>0?'&gt;':'&lt;')+' '+fmt(g.h)}
+function logExample(n,g=[pg(),pg(2,3,1),pg(3,-1,0,1,2),pg(.5,0,0),pg(Math.E,3,0),pg(2,2,1,-2,-1)][n]){
+let {b,h,k,a,c}=g,t=baseName(b),[p,r]=points(g),name=['Two anchor points','Shift the graph','Solve for the input','A decreasing log','Graph the natural log','Reflections & stretch'][n]||'Build a graph',op=arg(g),ans=pt(p)+' &nbsp; and &nbsp; '+pt(r)+'<br>Asymptote &nbsp; x = '+fmt(h)+' &nbsp; · &nbsp; Domain &nbsp; '+domain(g)+'<br>Range &nbsp; all real numbers';
+return {name,eq:equation(g),ask:['Which two inputs make this graph easy to sketch?','Where does the curve move? Find both new points.','What makes the inside equal to 1? What makes it equal to 3?','Does the graph fall or rise as x increases?','Which two values go inside ln? Find the asymptote.','Which side of the asymptote contains the graph?'][n]||'Find two points and the asymptote.',steps:[
+[op+' = 1 &nbsp; ⇒ &nbsp; '+pt(p),(b==.5?'(½)':t)+'⁰ = 1, so the log gives 0.'+(k?' The vertical shift adds '+fmt(k)+'.':'')],
+[op+' = '+t+' &nbsp; ⇒ &nbsp; '+pt(r),(b==.5?'(½)':t)+'¹ = '+t+', so the log gives 1.'+(a!=1||k?' Then apply the outside changes.':'')+(b==Math.E?' Use e ≈ 2.718.':'')],
+[op+' = 0 &nbsp; ⇒ &nbsp; x = '+fmt(h),'Draw the dashed line here. The inside must be positive, so '+domain(g)+'.'],
+[(a*c*Math.log(b)>0?'Increasing':'Decreasing')+' on its domain','Read left to right. The curve approaches the dashed line without touching it.']],ans,g}}
+function plot(fns,bounds,pts=[],asym=[],mini=false,extra=''){
+let [a,b,c,d]=bounds,W=mini?350:540,H=mini?172:354,X=x=>+((x-a)*W/(b-a)).toFixed(3),Y=y=>+((d-y)*H/(d-c)).toFixed(3),sz=mini?12:15,svg='',ln=(x,y,u,v,color,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',txt=(x,y,s,fill='#52685f',anchor='middle',bold=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+(bold?700:500)+'" fill="'+fill+'" text-anchor="'+anchor+'">'+s+'</text>',clamp=(x,min,max)=>Math.min(max,Math.max(min,x)),ox=clamp(X(0),0,W),oy=clamp(Y(0),0,H);
+function step(r,n){let u=10**Math.floor(Math.log10(r/n));return [1,2,5,10].find(v=>v*u>=r/n)*u}
+let dx=step(b-a,mini?10:14),dy=step(d-c,mini?6:10)
+for(let i=Math.ceil(a/dx);i<=Math.floor(b/dx)&&i<=Math.ceil(a/dx)+30;i++){let x=X(i*dx);svg+=ln(x,0,x,H,'#dee8e1');if(i&&x>11&&x<W-15)svg+=txt(x,clamp(oy+20,16,H-4),fmt(i*dx,4))}
+for(let i=Math.ceil(c/dy);i<=Math.floor(d/dy)&&i<=Math.ceil(c/dy)+30;i++){let y=Y(i*dy);svg+=ln(0,y,W,y,'#dee8e1');if(i&&y>14&&y<H-9)svg+=txt(clamp(ox-10,28,W-5),y+5,fmt(i*dy,4),undefined,'end')}
+if(c<=0&&d>=0)svg+=ln(0,oy,W,oy,'#435f54',1.6)+txt(W-7,oy-9,'x')
+if(a<=0&&b>=0)svg+=ln(ox,0,ox,H,'#435f54',1.6)+txt(ox+12,15,'y')
+if(ox>15&&oy<H-20)svg+=txt(ox-11,oy+20,'0')
+asym.forEach(x=>{let px=X(x),tx=clamp(px-36,32,W-32);svg+=ln(px,0,px,H,'#dd6826',3,'8 6')+'<rect x="'+(tx-30)+'" y="4" rx="5" width="60" height="26" fill="#fff0df"/>'+txt(tx,22,'x = '+fmt(x),'#a44919','middle',true)})
+for(let [fn,col,inv] of fns){let path='',prev=null;
+for(let i=0;i<=W*3;i++){let v=d-(d-c)*i/(W*3),x=inv?inv(v):a+(b-a)*i/(W*3);if(!inv)v=fn(x);let y=Y(v),ok=Number.isFinite(y)&&Math.abs(y)<H*5&&Math.abs(X(x))<W*3;
+if(ok)path+=(prev===null||Math.abs(prev-y)>H?'M':'L')+X(x)+' '+y;prev=ok?y:null}
+svg+='<svg width="'+W+'" height="'+H+'" overflow="hidden"><path class="curvePath" d="'+path+'" stroke="'+col+'" fill="none" stroke-width="'+(mini?2.2:4.2)+'" stroke-linecap="round"/></svg>'}
+pts.forEach(([x,y,label],i)=>{let px=X(x),py=Y(y),s=label??pt([x,y]),w=s.length*8+20,tx=clamp(px+(px>W-w-12?-1:1)*(w/2+10),w/2+2,W-w/2-2),ty=clamp(py+(i%2?(pts[0][1]<y?-1:1):(pts[1]&&pts[1][1]<y?-1:1))*43,18,H-18);
+svg+='<circle cx="'+px+'" cy="'+py+'" r="'+(mini?4:7.5)+'" stroke="#184234" stroke-width="2.4" fill="#ffcc56"/>';if(!mini&&s)svg+='<rect x="'+(tx-w/2)+'" y="'+(ty-15)+'" rx="7" width="'+w+'" height="30" fill="#fff1c2" stroke="#edd18b"/>'+txt(tx,ty+5,s,'#483909','middle',true)})
+return '<svg role="img" aria-label="Coordinate graph" class="plot" viewBox="0 0 '+W+' '+H+'">'+svg+extra+'</svg>'}
+function logPlot(g){let {a,b,c,h,k}=g,ps=points(g),xx=ps.map(p=>p[0]),yy=ps.map(p=>p[1]),lo=Math.min(-2,h-2,...xx.map(x=>Math.floor(x)-2)),hi=Math.max(6,h+2,...xx.map(x=>Math.ceil(x)+2)),bot=Math.min(-4,k-3,...yy.map(y=>y-2)),top=Math.max(4,k+3,...yy.map(y=>y+2));
+if(hi-lo<11)hi+=11-(hi-lo);if(c<0&&lo<-4)hi=Math.max(4,h+2);
+return plot(vis[0]?[[x=>a*Math.log(c*(x-h))/Math.log(b)+k,'#00835d',y=>h+b**((y-k)/a)/c]]:[],[lo,hi,bot,top],vis[1]?ps:[],vis[2]?[h]:[])}
+function bselect(b,action){return '<label class="row">Base <select aria-label="Base" onchange="'+action+'">'+[2,3,4,5,10,Math.E,.5].map(v=>'<option value="'+v+'" '+(b==v?'selected':'')+'>'+baseName(v)+'</option>').join('')+'</select></label>'}
+function toggle(i){vis[i]=!vis[i];lab()}
+function graphPanel(g){return '<section class="panel graph"><div class="spread"><h2>'+ic('graph')+' Live graph</h2>'+btn('Formulas','formulas()','plain','book')+'</div>'+logPlot(g)+'<div class="opts">'+['Curve','Points','Asymptote'].map((s,i)=>btn('<i class="sw '+['','dot','dash'][i]+'"></i>'+s,'toggle('+i+')',vis[i]?'active':'')).join('')+'</div></section>'}
+let custom=pg(2),work=false;
+function adjust(k,v){custom[k]=+v;if(!custom[k]&&['c','a'].includes(k))custom[k]=1;work=false;lab()}
+function lab(){let g=custom;question=logExample(7,g);$('main').innerHTML=`<div class="heading spread"><div><div class="tag">Explore &nbsp; / &nbsp; Predict &nbsp; / &nbsp; Check</div><h1>Graph lab</h1></div>${btn('Reset','custom=pg(2);vis=[true,true,true];work=false;lab()','','reset')}</div>
+<div class="grid lab"><section class="panel"><div class="spread"><h2>Build a log</h2>${bselect(g.b,"adjust('b',this.value)")}</div><center>${math(equation(g))}</center><div class="divider"></div>
+${[['h','Shift right',-4,4],['k','Shift up',-3,3],['a','Outside factor',-3,3],['c','Inside factor',-3,3]].map(([key,name,min,max])=>'<div class="control"><label for="s'+key+'">'+name+'</label>'+(key=='a'||key=='c'?'<select id="s'+key+'" onchange="adjust(\''+key+'\',this.value)">'+[-3,-2,-1,1,2,3].map(v=>'<option '+(g[key]==v?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input id="s'+key+'" type="range" min="'+min+'" max="'+max+'" value="'+g[key]+'" oninput="this.nextElementSibling.value=this.value" onchange="adjust(\''+key+'\',this.value)">')+'<output>'+g[key]+'</output></div>').join('')}
+<div class="note">Set the inside to 1 and the base for the two points. Set it to 0 for the asymptote. Which side is allowed?</div>
+<div class="row">${btn('Predict','vis=[false,false,false];work=false;lab()','','eye')+btn(work?'Hide work':'Check graph','work=!work;vis=[true,true,true];lab()','solid','check')}</div></section>${graphPanel(g)}</div><div class="test">${work?steps(question,4,true):''}</div>`}
+const pairs=[
+['ln(X-3)','0.5X^2-2.5X',x=>Math.log(x-3),x=>.5*x*x-2.5*x,[1,8,-5,4],[3.051143,5.315963],'ln(x − 3)','0.5x² − 2.5x'],
+['ln(X+2)','0.75X-0.8',x=>Math.log(x+2),x=>.75*x-.8,[-4,6,-4,4],[-1.891217,3.287002],'ln(x + 2)','0.75x − 0.8'],
+['3e^(X)-5','ln((X+5)/3)',x=>3*Math.exp(x)-5,x=>Math.log((x+5)/3),[-6,3,-6,3],[-4.979365,.629388],'3eˣ − 5','ln((x + 5)/3)']]
+function formulas(){pop('Formula sheet',[
+['Log definition','log<sub>b</sub>(M) = p ⇔ b<sup>p</sup> = M','M > 0, b > 0 and b ≠ 1. The output p can be any real number.'],
+['Graph anchors','y = a log<sub>b</sub>(u) + k','Use u = 1 and u = b. The outputs are k and a + k. For linear u with nonzero slope and a ≠ 0, solve u = 0 for the asymptote and u > 0 for the domain.'],
+['Product','log<sub>b</sub>(MN) = log<sub>b</sub>(M) + log<sub>b</sub>(N)','Use positive arguments M and N for these laws.'],
+['Quotient','log<sub>b</sub>(M/N) = log<sub>b</sub>(M) − log<sub>b</sub>(N)','Keep the order of the arguments.'],
+['Power','log<sub>b</sub>(M<sup>p</sup>) = p log<sub>b</sub>(M)','A sum inside a log cannot be split this way.'],
+['Change of base','log<sub>b</sub>(M) = log(M) / log(b)','You can also use ln in both places.'],
+['Natural logarithm','ln(e<sup>x</sup>) = x &nbsp; · &nbsp; e<sup>ln x</sup> = x for x > 0','Common log has base 10. Natural log has base e.'],
+['Continuous growth','A = Pe<sup>rt</sup> &nbsp; · &nbsp; t = ln(A/P) / r','Use a decimal rate and matching units. To solve for time, r ≠ 0.'],
+['Periodic interest','A = P(1 + r/n)<sup>nt</sup>','n is the number of compounding periods per year.'],
+['Find time','t = ln(A/P) / [n ln(1 + r/n)]','For periodic interest with positive balances and nonzero rate.']
+].map(([n,f,t],i)=>{formBank[i]=f;return '<div class="keyline"><div class="spread"><b>'+n+'</b>'+''+'</div>'+math(f)+'<p>'+t+'</p></div>'}).join(''))}
+let Ans=0;
+function value(src,x=0){
+let s=src.replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/').replaceAll('π','pi').replaceAll('²','^2').replaceAll('√','sqrt').replace(/\s/g,'').toLowerCase(),t=s.match(/\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|log|ln|sqrt|sin|cos|tan|asin|acos|atan|abs|exp|ans|pi|./g)||[],j=0;if(t.length>250||!s)return NaN;
+let peek=()=>t[j],eat=k=>peek()==k?(j++,true):false;
+function atom(){if(eat('(')){let a=sum();if(!eat(')'))throw 0;return a}let u=t[j++];if(!isNaN(+u))return +u;if(u=='e')return Math.E;if(u=='pi')return Math.PI;if(u=='x')return x;if(u=='ans')return Ans;
+let f={log:Math.log10,ln:Math.log,sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,exp:Math.exp}[u];if(!f||peek()!='(')throw 0;let v=atom();if(deg&&['sin','cos','tan'].includes(u))v*=Math.PI/180;return f(v)*(deg&&u.startsWith('a')&&u!='abs'?180/Math.PI:1)}
+function pow(){if(eat('-'))return -pow();if(eat('+'))return pow();let a=atom();if(eat('^'))a=a**pow();return a}
+function prod(){let r=pow();while(j<t.length){if(eat('*'))r*=pow();else if(eat('/'))r/=pow();else if(/^[a-z(]/.test(peek()))r*=pow();else break}return r}
+function sum(){let r=prod();while(j<t.length){if(eat('+'))r+=prod();else if(eat('-'))r-=prod();else break}return r}
+try{let r=sum();return j==t.length&&Number.isFinite(r)?r:NaN}catch{return NaN}}
+let deg=false,cm='home',expr='',ys=['',''],wy=[-10,10,-10,10],field=0,sec=false,historyC=[],msg='',tx=0,phase=0,guide=-1,gi=0,guideKeys=[],guideText=[],cursor=0,just=false,mem=0;
+let demos=['Common log • 6ˣ = 250','Isolate • 4 · 2ˣ = 176','Change base • log₃(50)','Natural log • 7e²ᵗ = 21','Find k • (4, 35)','Intersect • ln and parabola','Intersect • ln and line','Intersect • inverse pair','Double • solve for t','Quarterly interest','Exponential • e²','Monthly interest • solve for t'];
+let lines=['log(250)/log(6)','log(44)/log(2)','log(50)/log(3)','ln(3)/2','ln(35/13)/4','','','','ln(2)/0.045','7200*(1+0.042/4)^(4*11)','e^(2)','ln(1.5)/(12*ln(1.005))'];
+let keyRows=['Y= WINDOW ZOOM TRACE GRAPH','2nd MODE DEL ▲ ▼','ALPHA X,T,θ,n STAT ◀ ▶','MATH APPS PRGM VARS CLEAR','x⁻¹ SIN COS TAN ^','x² , ( ) ÷','LOG 7 8 9 ×','LN 4 5 6 −','STO 1 2 3 +','ON 0 . (−) ENTER'];
+let alt={'Y=':'STAT PLOT',WINDOW:'TBLSET',ZOOM:'FORMAT',TRACE:'CALC',GRAPH:'TABLE',MODE:'QUIT',DEL:'INS',LOG:'10ˣ',LN:'eˣ','x²':'√','^':'π','(−)':'ANS',SIN:'sin⁻¹',COS:'cos⁻¹',TAN:'tan⁻¹',ENTER:'ENTRY'};
+const numC=v=>Number.isFinite(v)?String(+v.toPrecision(10)):'undefined';
+function guideStart(n){guide=n;gi=0;guideKeys=[];guideText=[];sec=false;expr='';historyC=[];msg='';field=phase=cursor=0;cm='home';just=false;
+function push(k,s){guideKeys.push(k);guideText.push(s)}
+function type(s,help){for(let k of s.match(/log\(|ln\(|e\^\(|./g)){if(k=='e^(')push('2nd','Select the blue function printed above LN.');push(({'log(':'LOG','ln(':'LN','e^(':'LN','/':'÷','*':'×','-':'−',X:'X,T,θ,n'})[k]||k,help)}}
+if(n>=5&&n<=7){let p=pairs[n-5];ys=['',''];wy=p[4].slice();push('Y=','Open the equation editor. The window is preset for this example.');type(p[0],'Enter Y₁ = '+p[0]);push('▼','Move down to Y₂.');type(p[1],'Enter Y₂ = '+p[1]);push('GRAPH','Inspect both curves for crossings.');for(let i of [0,1]){push('2nd','Open the blue CALC menu above TRACE.');push('TRACE','Open CALC.');push('5','Choose 5: intersect.');push('ENTER','Confirm the first curve.');push('ENTER','Confirm the second curve.');push(i?'▶':'◀','Move toward the '+(i?'right':'left')+' crossing. This guide positions the cursor nearby.');push('ENTER','Confirm your guess. Read the x-coordinate.')}}else if(n>=0){type(lines[n],lines[n]);push('ENTER','Evaluate. Round the result only at the end.')}drawCalc()}
+let calcStarted=false
+pairs[2]=['log(X)/log(2)','X/2',x=>Math.log2(x),x=>x/2,[-1,7,-2,4],[2,4],'log₂(x)','x/2']
+demos[7]='Solve f(x) = g(x) • log₂(x) = x/2'
+const explanations=[
+'Take log of both sides. Solve for the exponent with log(250) ÷ log(6).',
+'Divide by 4 first to get 2ˣ = 44. Now calculate log(44) ÷ log(2).',
+'Use the change of base rule. Put the number inside the log on top and the base on the bottom.',
+'Divide by 7, then take ln. You get 2t = ln(3). Divide by 2 for t.',
+'For 35 = 13e⁴ᵏ, divide by 13, take ln and then divide by 4.',
+'Graph both functions and find each crossing. The x-values make f(x) = g(x).',
+'Graph both functions. Find the left crossing, then the right crossing.',
+'Use log(X)/log(2) for log₂(X). Graph the two functions and find both x-values where their heights match.',
+'When a balance doubles, A/P = 2. Use ln(2) ÷ 0.045 for the time in years.',
+'Enter 4.2% as 0.042. Use 4 quarters per year for 11 years.',
+'The blue label above LN gives e raised to a power. Press 2nd to activate it.',
+'The target is 1.5 times the deposit. Divide ln(1.5) by 12 times ln(1.005).']
+function validWindow(){wy=wy.map(Number);return wy.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e9)&&wy[1]-wy[0]>=1e-7&&wy[3]-wy[2]>=1e-7}
+function drawCalc(){
+ let guided=guide>=0,k=guideKeys[gi],pair=guide>=5&&guide<=7?pairs[guide-5]:null,complete=guided&&!k
+ if(complete&&!data.guides.includes(guide)){data.guides.push(guide);save()}
+ let line=guided?(pair?'f(x) = '+pair[6]+'<br>g(x) = '+pair[7]:lines[guide].replaceAll('/',' ÷ ').replaceAll('*',' × ')):''
+ let stepText=k?(pair?guideText[gi]:k==='ENTER'?'Evaluate the full expression. Round only at the end.':k==='LOG'?(gi===0?'Start the logarithm of the argument.':'Start the logarithm of the base.'):k==='LN'?(sec?'This selects the blue eˣ function.':'LN opens a natural logarithm.'):k==='2nd'?'Activate the blue function above LN.':k===')'?'Close the current group.':k==='÷'?'Divide by the next part of the expression.':k==='^'?'Start the exponent.':'Enter '+k+' in the expression.'):'' 
+ $('main').innerHTML=`<div class="headline spread"><div><div class="tag">TI-84 style simulator</div><h1>Calculator</h1></div>${btn('Back to practice','go(0)','','book')}</div><div class="calcGrid"><div id="calc">
+ <div class="device"><div class="spread"><b>TI-84 Plus</b><span>${sec?'2nd  ':''}${deg?'DEG':'RAD'} · CLASSROOM</span></div><div class="lcd" id="lcd"></div><div class="keys">${keyRows.flatMap(row=>row.split(' ')).map(key=>btn((alt[key]?'<small>'+alt[key]+'</small>':'')+key,"press('"+key+"')",(/^[0-9.]$/.test(key)||key=='(−)'?'numkey':key=='2nd'?'second':key=='ALPHA'?'alpha':'÷×−+'.includes(key)?'op':'')+((guided&&k===key)?' hit':''),'',key)).join('')}</div></div></div>
+ <section class="panel guidepanel"><h2>${ic('bulb')} Teach me how</h2><select aria-label="Calculator walkthrough" onchange="guideStart(+this.value)"><option value="-1">Free use</option>${[2,7,0,1,3,4,5,6,8,9,10,11].map(i=>`<option value="${i}" ${guide===i?'selected':''}>${demos[i]}${data.guides.includes(i)?' ✓':''}</option>`).join('')}</select>
+ ${guided?`<p>${explanations[guide]}</p><div class="target">${line}</div><div class="bar"><div style="width:${100*gi/guideKeys.length}%"></div></div><div aria-live="polite" class="direction">${complete?`<b>Complete</b><p>${pair?'The intersections occur at x ≈ '+pair[5].map(x=>fmt(x,3)).join(' and x ≈ ')+'.':'Result ≈ '+numC(Ans)}</p>`:`<small>Step ${gi+1} of ${guideKeys.length}</small><h2>Press <kbd>${k}</kbd></h2><p>${stepText}</p>`}<div id="mistake"></div></div><div class="row">${btn('Restart','guideStart(guide)','','reset')+btn('Free use','guide=-1;sec=false;drawCalc()','solid')}</div>`:`<p>Type an expression or use the keys. Press ENTER to evaluate.</p><p>To graph, press Y= and enter one or two functions using X. Press GRAPH to see them. Use 2nd, then TRACE and 5 to find a crossing.</p><p>Select a walkthrough above for highlighted keys.</p>${btn('Home screen',"cm='home';sec=false;field=0;cursor=expr.length;drawCalc()") }`}</section></div>`
+ screenC()
+}
+
+function inp(v,i){return '<input aria-label="'+(cm=='home'?'Expression':cm=='y'?'Y'+(i+1):['Xmin','Xmax','Ymin','Ymax'][i])+'" class="'+(field==i?'focus':'')+'" id="ci'+i+'" value="'+esc(v)+'" onfocus="field='+i+'" oninput="assign(this.value);cursor=this.selectionStart;just=false" onclick="cursor=this.selectionStart" onkeyup="cursor=this.selectionStart" onkeydown="if(event.key===\'Enter\'){event.preventDefault();press(\'ENTER\')}">'}
+function screenC(){let h='',lcd=$('lcd');
+if(cm=='home')h=historyC.slice(-3).map(([v,r])=>'<div>'+esc(v)+'</div><div class="out">'+esc(r)+'</div>').join('')+inp(expr,0)
+else if(cm=='y')h='FUNCTION'+ys.map((v,i)=>'<label>Y'+(i+1)+'='+inp(v,i)+'</label>').join('')
+else if(cm=='win')h=wy.map((v,i)=>'<label>'+['Xmin','Xmax','Ymin','Ymax'][i]+'='+inp(v,i)+'</label>').join('')
+else if(cm=='calc')h='CALC<br>1: value<br>2: zero<br><mark>5: intersect</mark>'
+else if(cm=='table')h='<div class="tiny">X &nbsp; Y1 &nbsp; Y2<br>'+Array.from({length:9},(_,i)=>tx+i-4).map(x=>fmt(x)+' &nbsp; '+ys.map(y=>y?fmt(value(y,x),4):'—').join(' &nbsp; ')).join('<br>')+'</div>'
+else if(cm=='graph'){let y=value(ys[field],tx);h=plot(ys.map((s,i)=>[x=>value(s,x),i?'#773da2':'#08663b']),wy,Number.isFinite(y)?[[tx,y]]:[],[],true)+'<div class="tiny">'+(msg||['X='+fmt(tx,5)+' Y='+fmt(y,5),'First curve?','Second curve?','Guess? X='+fmt(tx,4),'Zero near X='+fmt(tx)][phase])+'</div>'}
+else if(cm=='math')h='MATH<br>1: abs(<br>2: √(<br>3: π<br>4: e^(';
+else if(cm=='zoom')h='ZOOM<br>2: Zoom In<br>3: Zoom Out<br>6: ZStandard';
+lcd.innerHTML=h+(msg&&cm!='graph'?'<div class="tiny">'+esc(msg)+'</div>':'');if(cm=='home')lcd.scrollTop=lcd.scrollHeight;
+if(guide>=0)lcd.querySelectorAll('input').forEach(i=>i.disabled=true);let input=$('ci'+field);if(input){input.setSelectionRange(cursor,cursor);input.scrollLeft=input.scrollWidth}}
+function assign(s){if(cm=='home')expr=s;else if(cm=='win')wy[field]=s;else if(cm=='y')ys[field]=s}
+function current(){return String(cm=='home'?expr:cm=='win'?wy[field]:ys[field])}
+function calcRoot(zero){let [a,b]=wy,F=x=>value(ys[0],x)-(zero?0:value(ys[1],x)),roots=[],u=a,v=F(a);for(let i=1;i<=3000;i++){let w=a+i*(b-a)/3000,r=F(w);if(r===0)roots.push(w);else if(v===0)roots.push(u);else if(v*r<0){let l=u,h=w;for(let j=0;j<50;j++){let m=(l+h)/2;if(F(m)*v>0)l=m;else h=m}if(Math.abs(F(h))<1e-6)roots.push(h)}u=w;v=r}
+roots=roots.filter(x=>value(ys[0],x)>=wy[2]&&value(ys[0],x)<=wy[3]);if(!roots.length){msg='No crossing found. Check window.';return}tx=roots.sort((x,y)=>Math.abs(x-tx)-Math.abs(y-tx))[0];Ans=tx;msg='X='+fmt(tx,6)+' Y='+fmt(value(ys[0],tx),6);field=0;phase=0}
+function press(k){
+if(guide>=0){if(guideKeys[gi]!==k){if($('mistake'))$('mistake').textContent=gi<guideKeys.length?'Try the gold key. Your place is saved.':'Choose Free use to keep calculating.';return}gi++}
+let altOn=sec;sec=false;msg='';let token='';
+function finish(){drawCalc()}
+function swap(m){cm=m;field=phase=0;cursor=['home','y','win'].includes(cm)?current().length:0}
+if(k=='2nd')sec=!altOn;
+else if(k=='ON'||k=='MODE'&&altOn){swap('home')}
+else if(k=='MODE'){deg=!deg;msg=deg?'Degrees':'Radians'}
+else if(k=='Y=')swap('y')
+else if(k=='WINDOW')swap('win')
+else if(k=='ZOOM')swap('zoom')
+else if(k=='TRACE'&&altOn)swap('calc')
+else if(k=='GRAPH'||k=='TRACE'){wy=wy.map(Number);if(!wy.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e9)||wy[1]-wy[0]<1e-7||wy[3]-wy[2]<1e-7){swap('win');msg='Check min and max.'}else{swap(altOn?'table':'graph');tx=altOn?0:(wy[0]+wy[1])/2;if(!ys.some(Boolean))msg='Enter a function in Y='}}
+else if(k=='MATH')swap('math')
+else if(k=='CLEAR'&&!['home','y','win'].includes(cm))swap('home')
+else if(cm=='calc'){if(!validWindow()){swap('win');msg='Check min and max.';finish();return}swap('graph');tx=(wy[0]+wy[1])/2;if(k=='5')phase=1;else if(k=='2')phase=4;else msg='Use ◀ ▶ to trace'}
+else if(cm=='zoom'){if(!validWindow())wy=[-10,10,-10,10];if(k=='6')wy=[-10,10,-10,10];else if(['2','3'].includes(k))wy=wy.map((v,i)=>{let m=(Number(wy[i-i%2])+Number(wy[i-i%2+1]))/2;return m+(v-m)*(k=='2'?.5:2)});swap('graph');tx=(wy[0]+wy[1])/2}
+else if(cm=='graph'||cm=='table'){
+if(k=='◀'||k=='▶'){let side=k=='◀'?-1:1;tx=guide>=5&&guide<=7&&phase==3?pairs[guide-5][5][side<0?0:1]+.01:tx+side*(wy[1]-wy[0])/60;tx=Math.max(wy[0],Math.min(tx,wy[1]))}
+if(k=='▼'||k=='▲'){if(cm=='table')tx+=k=='▼'?1:-1;else field=1-field}
+if(k=='ENTER'){if(phase==1){field=1;phase++}else if(phase==2){phase++;field=0}else if(phase>=3)calcRoot(phase==4)}}
+else if(['ALPHA','APPS','PRGM','STAT'].includes(k)){msg='Outside this classroom simulation.'}
+else if(k=='CLEAR'){if(!current()&&cm=='home')historyC=[];assign('');cursor=0;just=false}
+else if(k=='ENTER'&&!altOn&&cm=='home'){let v=expr||historyC.at(-1)?.[0]||'',result=value(v);if(Number.isFinite(result)){Ans=result;historyC.push([v,numC(Ans)]);expr='';cursor=0;just=true}else msg='Check syntax or domain.'}
+else if(k=='▲'||k=='▼'||k=='ENTER'&&!altOn&&cm!='math'){if(cm=='home'){expr=historyC.at(-1)?.[0]||'';just=false}else field=(field+(k=='▲'?-1:1)+(cm=='win'?4:2))%(cm=='win'?4:2);cursor=current().length}
+else if(k=='◀'||k=='▶')cursor=Math.max(0,Math.min(current().length,cursor+(k=='◀'?-1:1)))
+else if(k=='DEL'){let s=current();if(cursor>0){assign(s.slice(0,cursor-1)+s.slice(cursor));cursor--}}
+else if(k=='STO'){mem=Ans;msg='Stored Ans. VARS recalls it.'}
+else{
+if(cm=='math'){swap('home');token=({1:'abs(',2:'sqrt(',3:'π',4:'e^('})[k]||''}
+else token=(altOn?{LN:'e^(',LOG:'10^(','x²':'sqrt(','^':'π','(−)':'Ans',SIN:'asin(',COS:'acos(',TAN:'atan(',ENTER:historyC.at(-1)?.[0]}[k]:null)||({LOG:'log(',LN:'ln(',SIN:'sin(',COS:'cos(',TAN:'tan(','x²':'^2','x⁻¹':'^(-1)','X,T,θ,n':'X','(−)':'-','−':'-','×':'*','÷':'/',VARS:numC(mem)})[k]||k
+let s=current();if(cm=='home'&&just&&!s&&['+','−','×','÷','^','x²','x⁻¹'].includes(k))token='Ans'+token;just=false;cursor=Math.min(cursor,s.length);assign(s.slice(0,cursor)+token+s.slice(cursor));cursor+=token.length}
+finish()}
+const topics=['Log basics','Log rules','Equations','e & ln','Applications','Graphs']
+const questions=`Reading a log|What is the value of this logarithm?|log<sub>2</sub>(32)|3|4|5|16|2|What power of 2 gives 32? Try multiplying by 2 until you reach 32.|2⁵ = 32, so the logarithm is 5. It tells you the exponent.
+Switching forms|Which logarithmic equation says the same thing?|7³ = 343|log₇(343) = 3|log₃(343) = 7|log₇(3) = 343|log₃₄₃(7) = 3|0|Keep the base. The exponent becomes the output of the logarithm.|7 is the base, 343 goes inside the log and the exponent 3 is the answer.
+Common log|Evaluate the common logarithm.|log(0.01)|2|−1|0.1|−2|3|When no base is written, use 10. Write 0.01 as a fraction.|0.01 = 1/100 = 10⁻². A positive fraction can have a negative logarithm.
+Zero output|What value of x makes the logarithm zero?|log<sub>6</sub>(x) = 0|0|1|6|−6|1|Rewrite the equation as a power of 6.|6⁰ = 1. The output is zero when the input is 1.
+Real inputs|Which input makes this expression undefined over the real numbers?|log<sub>5</sub>(x)|x = 0|x = 0.2|x = 1|x = 25|0|Could a power of 5 ever equal zero? What about a positive fraction?|Every real power of 5 is positive. Zero is excluded, but 5⁻¹ = 0.2 is allowed.
+Estimating logs|Between which two integers does this value lie?|log<sub>4</sub>(300)|2 and 3|3 and 4|4 and 5|5 and 6|2|List consecutive powers of 4 until one is greater than 300.|4⁴ = 256 and 4⁵ = 1,024. The exponent lies between 4 and 5.
+Product rule|Combine the logs, then evaluate.|log<sub>3</sub>(9) + log<sub>3</sub>(3)|12|3|6|27|1|A sum of logs with the same base becomes the log of a product.|9 · 3 = 27. Since 3³ = 27, the result is 3.
+Quotient rule|Evaluate using the quotient rule.|log<sub>4</sub>(48) − log<sub>4</sub>(3)|4|16|3|2|3|Divide the first argument by the second.|48 ÷ 3 = 16, so the expression is log₄(16) = 2.
+Power rule|Expand and simplify for x &gt; 0.|log<sub>3</sub>(81x⁴)|4 + 4 log₃(x)|81 + 4 log₃(x)|4 log₃(81x)|4 + log₃(x)|0|Split the product. Bring the exponent on x out in front of its log.|log₃(81) = 4 and log₃(x⁴) = 4 log₃(x). Add the two terms.
+Combining rules|Write as one log for x &gt; 0.|3 log<sub>2</sub>(x) − log<sub>2</sub>(7)|log₂(3x/7)|log₂(x³ − 7)|log₂(x³/7)|log₂(7/x³)|2|Turn the coefficient into an exponent before using the quotient rule.|The 3 becomes the power of x. Subtracting log₂(7) puts 7 in the denominator.
+Expressing with k|If log₂(3) = k, which expression is equivalent?|log<sub>2</sub>(72)|2 + 3k|3 + 2k|3k|8 + 2k|1|Factor 72 as a power of 2 times a power of 3.|72 = 2³ · 3², so log₂(72) = 3 + 2 log₂(3) = 3 + 2k.
+Sums inside logs|Which expression equals this one for every x &gt; 0?|log(x + 5)|log x + log 5|5 log x|log x + 5|log(x + 5)|3|Test x = 1. The product rule requires multiplication inside the log.|Keep the sum together. For example, log 1 + log 5 = log 5, while log(1 + 5) = log 6.
+Exponential form|Solve for x.|log<sub>3</sub>(x − 2) = 2|7|4|11|8|2|Rewrite in exponential form before isolating x.|x − 2 = 3² = 9. Add 2 to get x = 11.
+Matching bases|Solve by writing both sides as powers of 5.|25<sup>x+1</sup> = 125<sup>x</sup>|3|2|−2|½|1|Use 25 = 5² and 125 = 5³. Multiply the exponents.|2(x + 1) = 3x, so 2x + 2 = 3x and x = 2.
+Change of base|Solve for x to the nearest hundredth.|6<sup>x</sup> = 250|3.08|3.81|0.32|41.67|0|Take the common log on both sides and bring x in front.|x log(6) = log(250). Divide by log(6) to get x ≈ 3.08.
+Isolating a power|Solve for x to the nearest hundredth.|4 · 2<sup>x</sup> = 176|7.46|4.46|44|5.46|3|Divide both sides by 4 first. Then use a logarithm.|2ˣ = 44. Now x = log(44) ÷ log(2) ≈ 5.46.
+Checking the domain|Which solution satisfies the original equation?|log<sub>2</sub>(x) + log<sub>2</sub>(x − 2) = 3|−2|−2 and 4|4|8|2|Combine the logs. Both arguments must be positive, so x must be greater than 2.|x(x − 2) = 8 gives (x − 4)(x + 2) = 0. Reject −2 because the logs would have negative inputs.
+Equal logarithms|Solve for x.|log<sub>5</sub>(2x + 1) = log<sub>5</sub>(x + 6)|5|7|−5|1|0|Equal logs with the same base have equal arguments.|2x + 1 = x + 6 gives x = 5. Both arguments equal 11, which is positive.
+The number e|Which number does this approach as n increases without bound?|(1 + 1/n)<sup>n</sup>|1|2|10|e ≈ 2.718|3|Try n = 10 and n = 100. Compare the results.|The values start at 2 for n = 1 and reach about 2.705 at n = 100. Their limit is e.
+Natural log|Evaluate without a calculator.|ln(e⁹)|9|e|1|9e|0|The natural log asks for an exponent on base e.|The exponent on e is 9, so ln(e⁹) = 9.
+Inverse operations|Simplify for x &gt; 0.|e<sup>ln(5x)</sup>|ln(5x)|5|5x|e⁵ˣ|2|The exponential with base e undoes the natural log.|For any positive input u, e raised to ln(u) equals u. Here u = 5x.
+Solving with ln|Find the exact value of t.|7e<sup>2t</sup> = 21|ln(21)/2|ln(3)/2|2 ln(3)|ln(3/2)|1|Divide by 7. Apply ln before dividing by 2.|e²ᵗ = 3 gives 2t = ln(3), so t = ln(3)/2.
+Inverse functions|Which function is the inverse for x &gt; 0?|f(x) = e<sup>5x</sup>|5 ln(x)|ln(5x)|ln(x)/5|e<sup>x/5</sup>|2|Switch x and y and then take ln of both sides.|From x = e⁵ʸ, ln(x) = 5y. Divide by 5 to get y = ln(x)/5.
+Decay|What happens as x increases?|y = 8e<sup>−0.4x</sup>|Falls toward 0|Grows toward ∞|Becomes negative|Stays at 8|0|Compare the outputs when x = 0 and x = 1.|Each step multiplies the output by e<sup>−0.4</sup> ≈ 0.67. The output stays positive and approaches zero.
+Continuous growth|A deposit grows continuously at 4.5% per year. How long until it doubles? Round to the nearest tenth.|A = Pe<sup>0.045t</sup>|22.2 years|1.5 years|44.4 years|15.4 years|3|Replace A with 2P and divide both sides by P.|2 = e<sup>0.045t</sup>, so t = ln(2)/0.045 ≈ 15.4 years.
+Half-life|A sample halves every 3 hours. How much remains after 12 hours?|A(t) = 480(½)<sup>t/3</sup>|120 units|30 units|60 units|15 units|1|How many 3-hour periods fit into 12 hours?|There are four half-lives. Halving 480 four times gives 240, 120, 60 and finally 30 units.
+Finding the rate|A colony grows from 13 to 35 in 4 hours. Find k to the nearest thousandth. Time is in hours.|y = 13e<sup>kt</sup>|0.248|0.095|0.137|0.335|0|Substitute t = 4 and y = 35, then isolate the power of e.|35/13 = e⁴ᵏ. Taking ln and dividing by 4 gives k ≈ 0.248 per hour.
+Quarterly interest|Invest $7,200 at 4.2% annually, compounded quarterly. What is the balance after 11 years?|A = P(1 + r/n)<sup>nt</sup>|$10,526.40|$11,200.00|$11,400.67|$7,509.00|2|Divide 0.042 by 4. Count the total number of quarters in 11 years.|7,200(1 + 0.042/4)⁴⁴ ≈ $11,400.67. Round only at the end.
+Monthly interest|How long will $2,000 take to reach $3,000 at 6% annually, compounded monthly? Round to the nearest hundredth of a year.|A = 2000(1.005)<sup>12t</sup>|8.33 years|6.77 years|81.30 years|6.76 years|1|Divide by 2,000. Use ln to bring down the exponent 12t.|t = ln(1.5) ÷ [12 ln(1.005)] ≈ 6.77 years. Dividing by 12 converts months to years.
+Comparing models|For x ≥ 0, when do the two models give the same output?|f(x) = log<sub>2</sub>(x + 1) &nbsp; &nbsp; g(x) = 3|x = 3|x = 6|x = 8|x = 7|3|Set f(x) equal to g(x). What must go inside the log to get 3?|x + 1 = 2³ = 8, so x = 7. The graphs intersect at (7, 3).
+Anchor points|Which two points lie on this graph?|y = log<sub>2</sub>(x)|(0, 1) and (1, 2)|(1, 0) and (2, 1)|(0, 0) and (2, 1)|(1, 1) and (2, 0)|1|Use 1 and the base as inputs.|2⁰ = 1 gives (1, 0). Then 2¹ = 2 gives (2, 1).
+Vertical asymptote|Where is the vertical asymptote?|y = log<sub>3</sub>(2x − 6) + 4|x = −3|y = 4|x = 6|x = 3|3|Set the expression inside the logarithm equal to zero.|2x − 6 = 0 gives x = 3. The +4 moves the curve up and leaves the vertical boundary in place.
+Domain|What is the domain?|y = ln(5 − x)|x &lt; 5|x &gt; 5|x ≥ 5|x &lt; −5|0|Require the inside to be positive. Remember the inequality reverses when dividing by −1.|5 − x &gt; 0 gives x &lt; 5. The graph lies to the left of x = 5.
+Horizontal intercept|Where does the curve cross the x-axis?|y = log<sub>7</sub>(x + 2)|(1, 0)|(−2, 0)|(−1, 0)|(0, 1)|2|Set y to zero. What is 7 raised to zero?|x + 2 = 7⁰ = 1 gives x = −1. The intercept is (−1, 0).
+Range|What is the range of this function?|y = ln(x − 3) + 1|y &gt; 0|All real numbers|y &gt; 1|y &gt; 3|1|Think about the outputs near x = 3 and far to the right.|The logarithm can output any real number. Adding 1 shifts all those outputs and still gives every real number.
+Decreasing logs|How does this graph behave from left to right?|y = log<sub>½</sub>(x)|Rises for x &gt; 0|Falls for x &lt; 0|Rises for all x|Falls for x &gt; 0|3|Compare the outputs at x = ½ and x = 1.|The points (½, 1) and (1, 0) show the output falling. The base is between 0 and 1.`.split('\n').map(row=>{let [skill,ask,eq,...a]=row.split('|');return {skill,ask,eq,opts:a.slice(0,4),right:+a[4],hint:a[5],why:a[6]}})
+const graphModels=[pg(2),pg(3,3,4,1,2),pg(Math.E,5,0,1,-1),pg(7,-2),pg(Math.E,3,1),pg(.5)]
+
+
+Object.assign(paths,{
+report:'M5 4h4m6 0h4v17H5V4m4-2h6v4H9zM9 16v-2m3 2v-5m3 5V9',
+swap:'M8 17H5V4h11v3M10 10h10v11H10z',
+eraser:'M3 14l10-11a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L12 21H9l-6-6zM8 9l9 8m-6 4h10',
+undo:'M3 5v6h6M3 11a9 9 0 0 1 17 6',redo:'M21 5v6h-6m6 0a9 9 0 0 0-17 6',
+bin:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+pad:'M6 3h14v18H6zM3 7h5m-5 5h5m-5 5h5m4-10h5m-5 4h4',
+grid:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18',
+send:'M2 10L22 2l-8 20-4-8-8-4zM10 14L22 2',
+save:'M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5',
+help:'M12 17h.1M9 9a3 3 0 1 1 4 3q-1 .4-1 2M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0'
+})
+const storageKey='hh.log.student.v1',blankState=()=>({pos:0,name:'',lab:0,calc:0,guides:[],q:questions.map(()=>({tries:[],time:0,ink:[],pin:false}))})
+let data=blankState(),saved=true,at=0,choice=-1,hintOpen=false,ro,stroke=null,redoStack=[],color=0,erase=false,thick=3,grid=true
+let now=()=>Date.now(),last=now(),active=last,dirty=false
+const cur=()=>data.q[at],item=()=>questions[at],done=r=>r.tries.length>0,first=(i)=>data.q[i].tries[0]===questions[i].right,solved=i=>data.q[i].tries.includes(questions[i].right),ended=i=>solved(i)||data.q[i].tries.length>=2,count=()=>data.q.filter(done).length
+function tick(){
+ let t=now(),dt=Math.max(0,Math.min(t,active+120000)-last);last=t
+ if(!document.hidden&&!$('overlay').innerHTML&&mode<3&&dt>0&&dt<130000){
+ if(mode===0){if(!ended(at))cur().time+=dt}else data[mode===1?'lab':'calc']+=dt
+ dirty=true}
+}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(data));dirty=false;saved=true}catch{saved=false}if($('storage'))$('storage').hidden=saved}
+function init(){
+ try{let raw=JSON.parse(localStorage.getItem(storageKey));if(raw?.q?.length===36)data=raw}catch{saved=false}
+ at=data.pos;choice=cur().tries.at(-1)??-1
+ for(let k of ['pointerdown','pointermove','keydown','wheel'])document.addEventListener(k,()=>{if(now()-active>2000){tick();active=now()}},{passive:true})
+ document.addEventListener('visibilitychange',()=>{last=active=now();save()});window.addEventListener('pagehide',()=>{tick();save()})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('overlay').innerHTML)closePop();else if(mode)go(0)}})
+ setInterval(()=>{tick();if(dirty)save()},4000);go(0)
+}
+function go(m){
+ tick();save();ro?.disconnect();stroke=null;closePop();mode=m;last=active=now()
+ $('top').innerHTML=brand+'<div class="modes">'+['Practice','Graph lab','Calculator'].map((x,i)=>btn(x,'go('+i+')',m===i?'on':'',['book','graph','calc'][i])).join('')+'</div>'+btn('My report','go(3)','reportBtn '+(mode===3?'here':''),'report')
+ if(!m)practice();else if(m===1)lab();else if(m===2){if(!calcStarted){calcStarted=true;guideStart(2)}else drawCalc()}else report()
+ window.scrollTo(0,0)
+}
+function jump(i){
+ if(i<0)return;if(i>35){go(3);return}
+ tick();ro?.disconnect();at=data.pos=i;stroke=null;redoStack=[];choice=cur().tries.at(-1)??-1;hintOpen=false;save()
+ if(mode!==0)go(0);else{practice();if(scrollY>80)window.scrollTo(0,0)}
+}
+function navInfo(){
+ let n=count(),t=Math.floor(at/6)
+ $('trail').innerHTML=topics.map((s,i)=>`<button class="${i===t?'current':''}" ${t===i?'aria-current="step"':''} onclick="jump(${i*6+Math.max(0,data.q.slice(i*6,i*6+6).findIndex(r=>!done(r)))})"><b>${data.q.slice(i*6,i*6+6).every(done)?ic('check'):i+1}</b>${s}</button>`).join('')
+ $('progress').innerHTML=`<div class="spread"><span>Overall progress</span><b>${n} / 36</b></div><div class="bar"><div style="width:${n/36*100}%"></div></div>`
+}
+function practice(){
+ $('main').innerHTML=`<div id="trail" aria-label="Review topics"></div>
+ <div class="headline spread"><div><div class="tag">Algebra II &nbsp; / &nbsp; Spiral review</div><h1>${topics[Math.floor(at/6)]}</h1></div><div id="progress"></div></div>
+ <div class="workspace"><section class="panel task" id="task"></section>
+ <section class="notebook" aria-label="Notebook"><div class="spread notebookhead"><h2>${ic('pad')} My notebook</h2><div class="row">${B('undo','undo()','Undo')+B('redo','redo()','Redo')+B('bin','wipe()','Clear page')}</div></div>
+ <div class="surface" id="surface"><div id="pin"></div><canvas aria-label="Write with a pen, mouse or finger" id="paper"></canvas></div><div id="pens"></div></section></div>
+ <div class="below"><div class="row">${btn('Formula sheet','formulas()','plain','book')}${btn('New student','resetAsk()','plain','reset')}</div><p class="muted">${ic('pen')} Use the green notebook or pen and paper for your calculations.</p></div>
+ <p role="status" id="storage" class="bad feedback" ${saved?'hidden':''}>Storage is unavailable. Save your report before leaving this page.</p>`
+ navInfo();drawTask();displayPin();pens();attachCanvas()
+}
+function drawTask(){
+ let q=item(),r=cur(),end=ended(at),ok=solved(at),answered=done(r),pos=at%6,offset=at-pos
+ let desc=plain(q.eq).length
+ $('task').innerHTML=`<div class="spread counter"><b>Question ${pos+1} of 6</b><div class="numbers">${Array.from({length:6},(_,i)=>`<button aria-label="Question ${i+1}${done(data.q[offset+i])?', answered':''}" class="${i===pos?'selected':solved(offset+i)?'finished':done(data.q[offset+i])?'miss':''}" onclick="jump(${offset+i})">${i+1}</button>`).join('')}</div></div>
+ <h2>${q.ask}</h2><div class="problem"><div class="formula ${desc>25?'compact':desc>14?'long':''}">${q.eq}</div>
+ ${btn(r.pin?'Remove from notebook':'Copy to notebook','pin()','toboard',r.pin?'check':'swap')}</div>
+ <div class="answers" role="group" aria-label="Answer choices">${q.opts.map((s,i)=>`<button ${end||r.tries.includes(i)?'disabled':''} aria-pressed="${choice===i}" class="${end&&q.right===i?'right':r.tries.includes(i)?'wrong':choice===i?'selected':''}" onclick="choose(${i})"><b>${'ABCD'[i]}</b><span>${s}</span>${end&&q.right===i?ic('check'):''}</button>`).join('')}</div>
+ <div id="response" aria-live="polite">${end?`<div class="feedback ${ok?'good':'bad'}"><b>${ok?(r.tries.length===1?'Correct.':'You got it on the second try.'):'Answer '+ 'ABCD'[q.right]+'.'}</b> ${q.why} ${at>=30?btn('Explore this graph','viewGraph()','plain','graph'):''}</div>`:hintOpen||answered?`<div class="feedback ${answered?'bad':'note'}"><b>${answered?'Try once more.':'Hint'}</b> ${q.hint}</div>`:''}</div>
+ <div class="taskbar spread"><div class="row"><button title="Previous question" aria-label="Previous question" class="square" onclick="jump(at-1)" ${at===0?'disabled':''}>${ic('left')}</button>
+ ${end?'':btn(hintOpen?'Hide hint':'Hint','hint()','plain','bulb').replace('<button','<button '+(answered?'hidden':''))}</div><div class="row">
+ ${end?'':btn('Skip','skip()','plain')}
+ ${end?btn(at===35?'View report':pos===5?'Next topic':'Next question','jump(at+1)','solid'):`<button class="solid submit" onclick="checkAnswer()" ${choice<0||r.tries.includes(choice)?'disabled':''}>Check answer</button>`}</div></div>`
+}
+function viewGraph(){custom=graphModels[at%6];vis=[true,true,true];work=false;go(1)}
+function choose(i){if(!ended(at)&&!cur().tries.includes(i)){choice=i;drawTask()}}
+function checkAnswer(){if(choice<0||ended(at)||cur().tries.includes(choice))return;tick();cur().tries.push(choice);save();navInfo();drawTask()}
+function hint(){hintOpen=!hintOpen;if(hintOpen)cur().hint=true;save();drawTask()}
+function skip(){if(at<35)jump(at+1);else go(3)}
+function pin(){cur().pin=!cur().pin;save();displayPin();drawTask();if(innerWidth<=730&&cur().pin)$('surface').scrollIntoView({block:'center'})}
+function displayPin(){$('pin').innerHTML=cur().pin?math(item().eq):''}
+const palette=['#ffffff','#ffda58','#82dcff','#ff998a','#bcfa89','#dcb8ff']
+function pens(){
+ $('surface').classList.toggle('dotted',grid)
+ $('pens').innerHTML=`<div class="row toolsLeft">${btn('','erase=false;pens()',erase?'':'active','pen','Pen')+btn('','erase=true;pens()',erase?'active':'','eraser','Eraser')}</div><i></i><div class="row swatches">${palette.map((v,i)=>`<button class="color ${!erase&&i===color?'active':''}" onclick="color=${i};erase=false;pens()" title="${['White','Yellow','Blue','Coral','Lime','Purple'][i]}" aria-label="${['White','Yellow','Blue','Coral','Lime','Purple'][i]} ink" style="--ink:${v}"></button>`).join('')}</div><i></i>
+ <div class="row toolsRight"><button title="Change line width" aria-label="Change line width, currently ${thick}" onclick="thick=thick===3?6:thick===6?1.6:3;pens()"><span style="height:${thick}px"></span></button>${btn('','grid=!grid;pens()',grid?'active':'','grid','Toggle dot grid')}</div>`
+}
+function attachCanvas(){
+ const c=$('paper')
+ function point(e){let box=c.getBoundingClientRect();return [Math.round(10000*(e.clientX-box.left)/box.width),Math.round(10000*(e.clientY-box.top)/box.height)]}
+ c.onpointerdown=e=>{if(stroke||e.button!==0)return;e.preventDefault();c.setPointerCapture(e.pointerId);stroke={id:e.pointerId,c:color,w:erase?26:thick,erase,p:[point(e)]};paint(stroke)}
+ c.onpointermove=e=>{if(stroke?.id!==e.pointerId)return;let p=point(e),a=stroke.p.at(-1);if(Math.abs(a[0]-p[0])+Math.abs(a[1]-p[1])<11)return;stroke.p.push(p);paint({...stroke,p:[a,p]})}
+ c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(stroke?.id!==e.pointerId)return;cur().ink.push(stroke);stroke=null;redoStack=[];save()}
+ ro=new ResizeObserver(redraw);ro.observe(c);redraw()
+}
+function paint(s){
+ const c=$('paper'),ctx=c.getContext('2d'),w=c.clientWidth/10000,h=c.clientHeight/10000
+ ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=palette[s.c];ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=s.w;ctx.beginPath()
+ for(let [x,y] of s.p)ctx.lineTo(x*w,y*h)
+ if(s.p.length===1)ctx.lineTo(s.p[0][0]*w+.01,s.p[0][1]*h)
+ ctx.stroke()
+}
+function redraw(){let c=$('paper');if(!c)return;let d=Math.min(3,window.devicePixelRatio||1);c.width=c.clientWidth*d;c.height=c.clientHeight*d;c.getContext('2d').scale(d,d);cur().ink.forEach(paint);if(stroke)paint(stroke)}
+function undo(){if(cur().ink.length){redoStack.push(cur().ink.pop());redraw();save()}}
+function redo(){if(redoStack.length){cur().ink.push(redoStack.pop());redraw();save()}}
+function wipe(){if(cur().ink.length||cur().pin)pop('Clear this page?',`<p>This removes the writing and copied problem for this question only.</p><div class="row">${btn('Cancel','closePop()')+btn('Clear page','cur().ink=[];cur().pin=false;redoStack=[];redraw();displayPin();drawTask();closePop();save()','solid')}</div>`)}
+function resetAsk(){pop('Start a new review?',`<p>This clears all answers, times and notebook pages on this device. Save your report first.</p><div class="row">${btn('My report','go(3)')+btn('Cancel','closePop()')+btn('Clear and start','resetAll()','solid')}</div>`)}
+function resetAll(){last=now();data=blankState();at=0;choice=-1;redoStack=[];hintOpen=false;calcStarted=false;ys=['',''];wy=[-10,10,-10,10];Ans=mem=0;custom=pg(2);work=false;vis=[true,true,true];go(0)}
+let formBank=[]
+
+
+const duration=ms=>{let s=Math.round(ms/1000);return Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'}
+const numbers=questions.map((_,i)=>i)
+function stats(ids=numbers){
+ const tried=ids.filter(i=>done(data.q[i])),correct=ids.filter(solved),right=ids.filter(first),hints=ids.filter(i=>data.q[i].hint)
+ return {n:tried.length,correct:correct.length,right:right.length,hints:hints.length,time:ids.reduce((s,i)=>s+data.q[i].time,0),independent:right.filter(i=>!data.q[i].hint).length}
+}
+const pc=(n,d)=>d?Math.round(n*100/d)+'%':'—'
+function insights(ids){
+ let win=ids.filter(i=>first(i)&&!data.q[i].hint),retry=ids.filter(i=>done(data.q[i])&&!solved(i)),again=ids.filter(i=>solved(i)&&(!first(i)||data.q[i].hint))
+ let result=[]
+ for(let [group,label] of [[win,'First try without a hint'],[again,'Solved with practice or a hint'],[retry,'Review next']])if(group.length)result.push(label+' — '+group.map(i=>questions[i].skill.toLowerCase()).join(', ')+'.')
+ return result.join(' ')||'Start this topic to get feedback.'
+}
+function report(){
+ let s=stats(),next=numbers.find(i=>!done(data.q[i])),retry=numbers.find(i=>done(data.q[i])&&!ended(i))
+ $('main').innerHTML=`<div class="headline spread"><div><div class="tag">Log Spiral &nbsp; / &nbsp; Student review</div><h1>My report</h1></div>${btn(next!=null?'Continue practice':retry!=null?'Try again':'Review answers','jump('+(next??retry??0)+')','solid','book')}</div>
+ <div class="reportgrid"><div class="stack">
+ <section class="panel"><div class="metrics"><div><b>${pc(s.n,36)}</b>Completed<small>${s.n} of 36 checked</small></div><div><b>${s.n?s.right+' / '+s.n:'—'}</b>First try<small>Of those checked</small></div><div><b>${s.correct} / 36</b>Solved<small>Including retries</small></div></div><div class="bar"><div style="width:${100*s.n/36}%"></div></div><p class="muted">Each checked question counts once toward completion. Skips stay open. You can try again after a first mistake.</p></section>
+ <section class="panel"><h2>Feedback by topic</h2>
+ ${topics.map((topic,t)=>{let ids=numbers.slice(t*6,t*6+6),v=stats(ids);return `<article class="topicRow"><div class="spread"><h3>${topic}</h3><span>${v.n}/6 checked · ${v.correct} solved</span></div><p>${insights(ids)}</p><div class="row">${ids.map(i=>`<button title="${questions[i].skill}" aria-label="${questions[i].skill}" onclick="jump(${i})" class="${solved(i)?'good':done(data.q[i])?'bad':''}">${i%6+1}${solved(i)?' ✓':done(data.q[i])?' •':''}</button>`).join('')}</div></article>`}).join('')}</section></div>
+ <aside class="panel share"><h2>${ic('send')} Share with your teacher</h2><label for="student">Your name</label><input id="student" maxlength="70" placeholder="First and last name" value="${esc(data.name)}" oninput="data.name=this.value;save();$('status').textContent='';$('manual').hidden=true">
+ <ol><li>Enter your name and click <b>Copy everything</b>.</li><li>Open the assignment in <b>Google Classroom</b>.</li><li>Paste into a <b>private comment</b> for your teacher. Use Ctrl + V or ⌘ + V, then click <b>Post</b>.</li></ol>
+ ${btn('Copy everything','copyReport()','solid','swap')}<div id="status" role="status"></div><textarea hidden id="manual" aria-label="Report to copy manually" rows="8" readonly></textarea>
+ <p class="muted">The copy includes your name, completion, answers, hints, feedback and estimated active time. Time does not affect your score. Your notebook stays on this device.</p>
+ <p class="muted">Nothing is sent automatically. On a shared device, post your report before clearing your work.</p>
+ ${btn('New student','resetAsk()','plain','reset')}</aside></div>`
+}
+function reportText(){
+ let s=stats(),total=s.time+data.lab+data.calc
+ const date=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+ let lines=['LOG SPIRAL • '+data.name.trim()+' • '+date,'Completed '+s.n+'/36 ('+pc(s.n,36)+') • Solved '+s.correct+'/36','First try '+s.right+' of '+s.n+' checked • '+s.independent+' without a hint • '+s.hints+' hint'+(s.hints===1?'':'s')+' requested','Active time ≈ '+duration(total)+' • Practice '+duration(s.time)+' • Lab '+duration(data.lab)+' • Calculator '+duration(data.calc)+' ('+data.guides.length+' guide'+(data.guides.length===1?'':'s')+' finished)','Time is ungraded. Hidden tabs and idle time beyond 2 min are excluded.','', 'Each entry shows the question, answer choices and time.','✓ solved, × missed, ? retry open, – skipped, * hint']
+ topics.forEach((name,t)=>{
+  let ids=numbers.slice(t*6,t*6+6),v=stats(ids)
+  lines.push('',name+' • '+v.n+'/6 checked • '+v.right+' first try • '+v.correct+' solved • '+duration(v.time))
+  if(!v.n&&!v.time&&!v.hints)return
+  lines.push(ids.map(i=>{let r=data.q[i];return 'Q'+(i%6+1)+' '+(r.tries.map(j=>'ABCD'[j]).join('→')+(solved(i)?'✓':ended(i)?'×':done(r)?'?':'–')+(r.hint?'*':'')+' '+Math.round(r.time/1000)+'s')}).join(' | '))
+  let help=ids.filter(i=>done(data.q[i])&&!solved(i)),practice=ids.filter(i=>solved(i)&&(!first(i)||data.q[i].hint))
+  const names=a=>a.map(i=>questions[i].skill.toLowerCase()).join(', ')
+  if(help.length)lines.push('Review — '+names(help))
+  if(practice.length)lines.push('Solved with support — '+names(practice))
+  if(v.independent===6)lines.push('All six correct on the first try without hints.')
+ })
+ return lines.join('\n')
+}
+async function copyReport(){
+ if(!data.name.trim()){$('student').focus();$('status').textContent='Enter your name so your teacher knows whose work this is.';return}
+ const box=$('manual'),out=$('status'),text=reportText();box.value=text;let copied=false
+ try{await navigator.clipboard.writeText(text);copied=true}catch{box.hidden=false;box.focus();box.select();try{copied=document.execCommand('copy')}catch{}}
+ box.hidden=copied;out.textContent=copied?'Copied! Paste into your private comment and click Post.':'Your browser blocked copying. Select all the text below and press Ctrl + C or ⌘ + C to copy.'
+}
+
+
+init()</script></body></html>
